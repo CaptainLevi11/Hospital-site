@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', 'Noto Sans Devanagari', ui-serif, Georgia, serif;
+
+  --color-hospital-50: #f0fdfa;
+  --color-hospital-100: #ccfbf1;
+  --color-hospital-200: #99f6e4;
+  --color-hospital-300: #5eead4;
+  --color-hospital-400: #2dd4bf;
+  --color-hospital-500: #14b8a6;
+  --color-hospital-600: #0d9488;
+  --color-hospital-700: #0f766e;
+  --color-hospital-800: #115e59;
+  --color-hospital-900: #134e4a;
+
+  --color-gov-50: #ecfdf5;
+  --color-gov-100: #d1fae5;
+  --color-gov-700: #047857;
+  --color-gov-800: #065f46;
+  --color-gov-900: #064e3b;
+  --color-saffron-500: #ea580c;
+  --color-saffron-600: #c2410c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: calc(100% * var(--a11y-font-scale, 1));
+  }
+
+  body {
+    @apply m-0 min-h-svh bg-slate-50 text-slate-800 antialiased;
+  }
+
+  #root {
+    @apply min-h-svh;
+  }
+}
+
+/* Government / NIC-inspired accessibility modes */
+html.a11y-high-contrast body {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+html.a11y-high-contrast a {
+  color: #fde047 !important;
+  text-decoration: underline !important;
+}
+
+html.a11y-high-contrast .bg-white,
+html.a11y-high-contrast .bg-slate-50 {
+  background: #0a0a0a !important;
+  color: #fff !important;
+}
+
+html.a11y-highlight-links a:not(.no-a11y-link) {
+  outline: 3px solid #ea580c !important;
+  outline-offset: 2px !important;
+}
+
+html.a11y-invert #root {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html.a11y-hide-img img {
+  opacity: 0 !important;
+  max-height: 1.5rem !important;
+}
+
+html.a11y-big-cursor,
+html.a11y-big-cursor button,
+html.a11y-big-cursor a,
+html.a11y-big-cursor input,
+html.a11y-big-cursor select,
+html.a11y-big-cursor textarea {
+  cursor: cell !important;
+}
+
+html.a11y-wide-text body {
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.12em !important;
+}
+
+html.a11y-loose-lines body {
+  line-height: 1.85 !important;
+}
